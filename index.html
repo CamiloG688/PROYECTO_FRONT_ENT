@@ -1,13 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tiempo con Propósito</title>
 </head>
 
 <body>
+
+    <h1>Perfil y Minutos</h1>
+
+    <h2>Tiempo con Propósito</h2>
+    <nav class="menu" aria-label="Secciones">
+        <ul>
+            <li><a href="#perfil" aria-current="page">1 · Perfil y presupuesto</a></li>
+            <li><a href="#prioridades">2 · Prioridades</a></li>
+            <li><a href="#agenda">3 · Registro y agenda</a></li>
+            <li><a href="#auditoria">4 · Auditoría</a></li>
+            <li><a href="#revision">5 · Revisión semanal</a></li>
+        </ul>
+    </nav>
+
+    <div>
+        <label>Nombre:</label>
+        <input type="text" id="nombre">
+        <br>
+        <label>Ocupacion:</label>
+        <input type="text" id="ocupacion">
+        <br>
+        <label>Horas de sueño:</label>
+        <input type="number" id="sueno">
+
+        <fieldset>
+            <legend>Compromisos fijos</legend>
+
+            <ul id="listaCompromisos"></ul>
+
+            <input type="text" id="nombreCompromiso" placeholder="Nombre del compromiso">
+
+            <input type="number" id="minutosCompromiso" placeholder="Minutos">
+
+            <button type="button" id="agregar">
+                Agregar compromiso
+            </button>
+        </fieldset>
+    </div>
+
+    <div>
+        <h3>Presupuesto del día</h3>
+
+        <p>1440 min totales</p>
+
+        <p id="minutosSueno">0 min sueño</p>
+
+        <p id="minutosCompromisos">0 min compromisos</p>
+
+        <hr>
+
+        <h3>Minutos disponibles</h3>
+
+        <h1 id="disponibles">1440</h1>
+
+        <progress id="progreso" value="0" max="100"></progress>
+
+        <p id="porcentaje">0% del día comprometido</p>
+
+        <p id="mensaje"></p>
+    </div>
+
+
 
 </body>
 
