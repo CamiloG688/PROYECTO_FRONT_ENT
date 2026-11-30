@@ -6,7 +6,7 @@
 
 body {
   font-family: system-ui, -apple-system, sans-serif;
-  background-color: #ffffff;
+  background-color: #fefcdf;
   color: #111111;
 }
 
@@ -17,7 +17,7 @@ body {
 
 .sidebar {
   width: 240px;
-  background-color: #f3f3f3;
+  background-color: #886044;
   padding: 20px 16px;
   border-right: 1px solid #e2e2e2;
   flex-shrink: 0;

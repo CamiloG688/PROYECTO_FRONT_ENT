@@ -10,11 +10,12 @@
 </head>
 
 <body>
+
+  <!--menu barra lateral-->
+
   <div class="layout">
     <aside class="sidebar">
       <h2>Tiempo con Propósito</h2>
-
-      <!--menu barra lateral-->
       <nav id="menu-pasos" aria-label="Pasos del sistema">
         <a href="index.html" class="nav-btn" data-paso="1">1 · Perfil y presupuesto</a>
         <a href="Prioridades.html" class="nav-btn" data-paso="2">2 · Prioridades</a>
@@ -25,12 +26,17 @@
     </aside>
 
     <main class="contenido">
+      <div class="encabezado-pagina">
+        <p>REVISIÓN SEMANAL</p>
+        <p>Hola <strong id="inputNombre">nombre</strong></p>
+      </div>
+
       <section class="Calendario">
         <div class="calendario-contenedor">
           <div class="calendario-encabezado">
-            <button type="button" id="mesAnterior">&lt;</button>
+            <button type="button" id="mesAnterior"><</button>
             <h2 id="tituloMes"></h2>
-            <button type="button" id="mesSiguiente">&gt;</button>
+            <button type="button" id="mesSiguiente">></button>
           </div>
 
           <div class="calendario-semana">
