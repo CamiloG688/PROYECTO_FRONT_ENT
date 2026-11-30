@@ -23,11 +23,37 @@ body {
   flex-shrink: 0;
 }
 
+
+.encabezado-sidebar {
+  margin-bottom: 18px;
+}
+
+#logo {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+  color: #fefcdf; 
+}
+
+.saludo {
+  font-size: 14px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.encabezado-sidebar hr {
+  border: 0;
+  height: 1px;
+  background-color: rgba(254, 252, 223, 0.35);
+  margin-bottom: 12px;
+}
+
 .sidebar h2 {
   font-size: 16px;
   font-weight: 700;
-  margin-bottom: 18px;
+  color: #fefcdf;
+  margin-bottom: 0;
 }
+
 
 #menu-pasos {
   display: flex;
@@ -36,8 +62,10 @@ body {
 }
 
 .nav-btn {
+  display: block;
   width: 100%;
   text-align: left;
+  text-decoration: none; /* Quita el subrayado de los enlaces <a> */
   padding: 12px 14px;
   border-radius: 8px;
   border: 1px solid #8c8c8c;
@@ -52,6 +80,12 @@ body {
   background-color: #262626;
   border-color: #262626;
   color: #ffffff;
+}
+
+/* Espacio interno para el contenido principal de la derecha */
+.contenido {
+  flex: 1;
+  padding: 30px;
 }
 
 /* CSS DE CALENDARIO NO TOQUEN ESO GRACIAS LOS QUIERO:)*/

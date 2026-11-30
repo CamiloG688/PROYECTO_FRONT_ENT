@@ -1,21 +1,79 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="complementos/styles.css">
-</head>
-<body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auditoría - Tiempo con Propósito</title>
+    <link rel="stylesheet" href="complementos/styles.css" />
+  </head>
+  <body>
     <div class="layout">
-    <aside class="sidebar">
-      <h2>Tiempo con Propósito</h2>
-      <!--menu barra lateral-->
-      <nav id="menu-pasos" aria-label="Pasos del sistema">
-        <a href="index.html" class="nav-btn" data-paso="1">1 · Perfil y presupuesto</a>
-        <a href="Priodades.html" class="nav-btn active" data-paso="2">2 · Prioridades</a>
-        <a href="RegistroYAgenda.html" class="nav-btn" data-paso="3" aria-current="page">3 · Registro y agenda</a>
-        <a href="Auditoria.html" class="nav-btn" data-paso="4">4 · Auditoría</a>
-        <a href="RevisionSemanal.html" class="nav-btn" data-paso="5">5 · Revisión semanal</a>
-      </nav>
-    </aside>
+      <!-- MENÚ LATERAL IZQUIERDO -->
+      <aside class="sidebar">
+        <header class="encabezado-sidebar">
+          <h1 id="logo">Tiempo con Propósito</h1>
+          <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
+          <hr />
+          <h2>Pasos del sistema</h2>
+        </header>
+
+        <nav id="menu-pasos" aria-label="Pasos del sistema">
+          <a href="index.html" class="nav-btn">1 · Perfil y presupuesto</a>
+          <a href="Prioridades.html" class="nav-btn">2 · Prioridades</a>
+          <a href="RegistroYAgenda.html" class="nav-btn"
+            >3 · Registro y agenda</a
+          >
+          <a href="Auditoria.html" class="nav-btn active" aria-current="page"
+            >4 · Auditoría</a
+          >
+          <a href="RevisionSemanal.html" class="nav-btn"
+            >5 · Revisión semanal</a
+          >
+        </nav>
+      </aside>
+
+      <!-- Contenido principal a la derecha -->
+      <main class="contenido">
+        <h1>4 · Auditoría de Tiempo</h1>
+        <p>
+          Evalúa en qué inviertes tus minutos reales y decide qué hábitos
+          mantener, reducir o eliminar.
+        </p>
+
+        <hr />
+
+        <!-- Categorías -->
+        <h2>Tiempo por categoría</h2>
+        <ul>
+          <li>Académico / Trabajo: 360 min (25% del día)</li>
+          <li>Desarrollo Personal: 120 min (8.3% del día)</li>
+          <li>Ocio / Redes Sociales: 180 min (12.5% del día)</li>
+        </ul>
+
+        <hr />
+
+        <h2>Evaluación de actividades</h2>
+
+        <p><b>Actividad:</b> Desarrollo proyecto Front-End</p>
+        <ul>
+          <li>Categoría: Académico / Trabajo</li>
+          <li>Tiempo actual: 240 min</li>
+          <li>
+            Decisión:
+            <select>
+              <option>Mantener</option>
+              <option>Reducir</option>
+              <option>Eliminar</option>
+            </select>
+          </li>
+          <li>Nueva meta (minutos): <input type="number" /></li>
+          <li><button type="button">Guardar</button></li>
+        </ul>
+
+        <hr />
+      </main>
+    </div>
+
+    <script src="complementos/script.js"></script>
+  </body>
+</html>

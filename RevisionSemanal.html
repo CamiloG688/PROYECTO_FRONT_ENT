@@ -1,61 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Revisión Semanal - Tiempo con Propósito</title>
+    <link rel="stylesheet" href="complementos/styles.css" />
+  </head>
 
-<!-- REVISIÓN SEMANAL-->
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Revisión Semanal - Tiempo con Propósito</title>
-  <link rel="stylesheet" href="complementos/styles.css">
-</head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <header class="encabezado-sidebar">
+          <h1 id="logo">Tiempo con Propósito</h1>
+          <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
+          <hr />
+          <h2>Revision Semanal</h2>
+        </header>
 
-<body>
+        <nav id="menu-pasos" aria-label="Pasos del sistema">
+          <a href="index.html" class="nav-btn" data-paso="1"
+            >1 · Perfil y presupuesto</a
+          >
+          <a href="Prioridades.html" class="nav-btn" data-paso="2"
+            >2 · Prioridades</a
+          >
+          <a href="RegistroYAgenda.html" class="nav-btn" data-paso="3"
+            >3 · Registro y agenda</a
+          >
+          <a href="Auditoria.html" class="nav-btn" data-paso="4"
+            >4 · Auditoría</a
+          >
+          <a
+            href="RevisionSemanal.html"
+            class="nav-btn active"
+            data-paso="5"
+            aria-current="page"
+            >5 · Revisión semanal</a
+          >
+        </nav>
+      </aside>
 
-  <!--menu barra lateral-->
-
-  <div class="layout">
-    <aside class="sidebar">
-      <h2>Tiempo con Propósito</h2>
-      <nav id="menu-pasos" aria-label="Pasos del sistema">
-        <a href="index.html" class="nav-btn" data-paso="1">1 · Perfil y presupuesto</a>
-        <a href="Prioridades.html" class="nav-btn" data-paso="2">2 · Prioridades</a>
-        <a href="RegistroYAgenda.html" class="nav-btn" data-paso="3">3 · Registro y agenda</a>
-        <a href="Auditoria.html" class="nav-btn" data-paso="4">4 · Auditoría</a>
-        <a href="RevisionSemanal.html" class="nav-btn active" data-paso="5" aria-current="page">5 · Revisión semanal</a>
-      </nav>
-    </aside>
-
-    <main class="contenido">
-      <div class="encabezado-pagina">
-        <p>REVISIÓN SEMANAL</p>
-        <p>Hola <strong id="inputNombre">nombre</strong></p>
-      </div>
-
-      <section class="Calendario">
-        <div class="calendario-contenedor">
-          <div class="calendario-encabezado">
-            <button type="button" id="mesAnterior"><</button>
-            <h2 id="tituloMes"></h2>
-            <button type="button" id="mesSiguiente">></button>
-          </div>
-
-          <div class="calendario-semana">
-            <span>Lun</span>
-            <span>Mar</span>
-            <span>Mié</span>
-            <span>Jue</span>
-            <span>Vie</span>
-            <span>Sáb</span>
-            <span>Dom</span>
-          </div>
-
-          <div class="calendario-cuadricula" id="cuadricula"></div>
+      <main class="contenido">
+        <div class="encabezado-pagina">
+          <p>REVISIÓN SEMANAL</p>
         </div>
-      </section>
-    </main>
-  </div>
 
-  <script src="complementos/calendario.js"></script>
-</body>
+        <section class="Calendario">
+          <div class="calendario-contenedor">
+            <div class="calendario-encabezado">
+              <button type="button" id="mesAnterior">&lt;</button>
+              <h2 id="tituloMes"></h2>
+              <button type="button" id="mesSiguiente">&gt;</button>
+            </div>
 
+            <div class="calendario-semana">
+              <span>Lun</span>
+              <span>Mar</span>
+              <span>Mié</span>
+              <span>Jue</span>
+              <span>Vie</span>
+              <span>Sáb</span>
+              <span>Dom</span>
+            </div>
+
+            <div class="calendario-cuadricula" id="cuadricula"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="complementos/calendario.js"></script>
+  </body>
 </html>
