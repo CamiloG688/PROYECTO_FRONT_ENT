@@ -25,14 +25,28 @@
     </aside>
 
     <main class="contenido">
-      <section class="Calendario" style="background: yellow; padding: 20px; color: black;">
-        <div>
-          <h2>Calendario</h2>
-          <p>prueba</p>
-        </div>
-      </section>
-    </main>
-  </div>
-</body>
+    <section class="Calendario">
+    <div class="calendario-contenedor">
+      <div class="calendario-encabezado">
+        <button type="button" id="mesAnterior">&lt;</button>
+        <h2 id="tituloMes"></h2>
+        <button type="button" id="mesSiguiente">&gt;</button>
+      </div>
 
+      <div class="calendario-semana">
+        <span>Lun</span>
+        <span>Mar</span>
+        <span>Mié</span>
+        <span>Jue</span>
+        <span>Vie</span>
+        <span>Sáb</span>
+        <span>Dom</span>
+      </div>
+
+      <div class="calendario-cuadricula" id="cuadricula"></div>
+    </div>
+  </section>
+</main>
+
+<script src="complementos/calendario.js"></script>
 </html>
