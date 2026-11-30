@@ -8,7 +8,6 @@
   </head>
   <body>
     <div class="layout">
-      <!-- MENÚ LATERAL IZQUIERDO -->
       <aside class="sidebar">
         <header class="encabezado-sidebar">
           <h1 id="logo">Tiempo con Propósito</h1>
@@ -32,7 +31,6 @@
         </nav>
       </aside>
 
-      <!-- Contenido principal a la derecha -->
       <main class="contenido">
         <h1>4 · Auditoría de Tiempo</h1>
         <p>
@@ -42,7 +40,6 @@
 
         <hr />
 
-        <!-- Categorías -->
         <h2>Tiempo por categoría</h2>
         <ul>
           <li>Académico / Trabajo: 360 min (25% del día)</li>
@@ -52,28 +49,84 @@
 
         <hr />
 
-        <h2>Evaluación de actividades</h2>
-
-        <p><b>Actividad:</b> Desarrollo proyecto Front-End</p>
-        <ul>
-          <li>Categoría: Académico / Trabajo</li>
-          <li>Tiempo actual: 240 min</li>
-          <li>
-            Decisión:
-            <select>
-              <option>Mantener</option>
-              <option>Reducir</option>
-              <option>Eliminar</option>
-            </select>
-          </li>
-          <li>Nueva meta (minutos): <input type="number" /></li>
-          <li><button type="button">Guardar</button></li>
-        </ul>
+        <section aria-live="polite">
+          <h2>Resumen de optimización</h2>
+          <p>
+            Minutos recuperados para tus prioridades:
+            <strong id="minutosRecuperados">0</strong> min
+          </p>
+        </section>
 
         <hr />
+
+        <h2>Evaluación de actividades</h2>
+
+        <div class="actividad-item" data-tiempo-actual="240">
+          <p><b>Actividad:</b> Desarrollo proyecto Front-End</p>
+          <ul>
+            <li>Categoría: Académico / Trabajo</li>
+            <li>Tiempo actual: <strong>240</strong> min</li>
+            <li>
+              Decisión:
+              <select class="select-decision">
+                <option value="mantener">Mantener</option>
+                <option value="reducir">Reducir</option>
+                <option value="eliminar">Eliminar</option>
+              </select>
+            </li>
+            <li>
+              Nueva meta (minutos):
+              <input
+                type="number"
+                class="input-meta"
+                value="240"
+                min="0"
+                max="240"
+                disabled
+              />
+            </li>
+            <li>
+              <button type="button" class="btn-guardar">Guardar</button>
+              <span class="estado-guardado"></span>
+            </li>
+          </ul>
+        </div>
+
+        <hr />
+
+        <div class="actividad-item" data-tiempo-actual="180">
+          <p><b>Actividad:</b> Ocio y Redes Sociales</p>
+          <ul>
+            <li>Categoría: Ocio / Redes Sociales</li>
+            <li>Tiempo actual: <strong>180</strong> min</li>
+            <li>
+              Decisión:
+              <select class="select-decision">
+                <option value="mantener">Mantener</option>
+                <option value="reducir">Reducir</option>
+                <option value="eliminar">Eliminar</option>
+              </select>
+            </li>
+            <li>
+              Nueva meta (minutos):
+              <input
+                type="number"
+                class="input-meta"
+                value="180"
+                min="0"
+                max="180"
+                disabled
+              />
+            </li>
+            <li>
+              <button type="button" class="btn-guardar">Guardar</button>
+              <span class="estado-guardado"></span>
+            </li>
+          </ul>
+        </div>
       </main>
     </div>
-    <script src="complementos/global.js"></script>
+
     <script src="complementos/auditoria.js"></script>
   </body>
 </html>
