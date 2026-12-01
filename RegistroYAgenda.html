@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registro de actividades - Tiempo con Propósito</title>
     <link rel="stylesheet" href="complementos/styles.css" />
+    <link rel="stylesheet" href="complementos/stylesCalendario.css" />
   </head>
 
   <body>
@@ -40,8 +41,62 @@
         </nav>
       </aside>
 
-      <main class="contenido">
-        <!-- Aquí irá el contenido de Registro y Agenda -->
+      <main class="main-content">
+      <h1>Registro de actividades</h1>
+
+      <div class="grid-contenido">
+        <section class="card form-card" aria-label="Formulario de actividad">
+          <form id="form-actividad">
+            <div class="campo">
+              <label for="nombre">Nombre *</label>
+              <input id="nombre" name="nombre" type="text" required>
+            </div>
+
+            <div class="campo">
+              <label for="fecha">Fecha *</label>
+              <input id="fecha" name="fecha" type="date" required>
+            </div>
+
+            <div class="fila-horas">
+              <div class="campo">
+                <label for="hora-inicio">Hora inicial *</label>
+                <input id="hora-inicio" name="hora_inicio" type="time" required>
+              </div>
+              <div class="campo">
+                <label for="hora-fin">Hora final *</label>
+                <input id="hora-fin" name="hora_fin" type="time" required>
+              </div>
+            </div>
+
+            <small id="error-horas" class="error-msg" role="alert" hidden></small>
+
+            <div class="campo">
+              <label for="categoria">Categoría *</label>
+              <select id="categoria" name="categoria" required>
+                <option value="" selected disabled>Selecciona una categoría</option>
+                <option value="trabajo">Trabajo</option>
+                <option value="estudio">Estudio</option>
+                <option value="ocio">Ocio</option>
+                <option value="deporte">Deporte</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="prioridad">Prioridad asociada</label>
+              <select id="prioridad" name="prioridad">
+                <option value="" selected>Sin prioridad</option>
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+             
+            <button type="submit" id="btn-guardar" class="btn-submit">Guardar actividad</button>
+          </form>
+        </section>
+
+              <!-- fin registro de actividades -->
+
       </main>
     </div>
     <script src="complementos/global.js"></script>
