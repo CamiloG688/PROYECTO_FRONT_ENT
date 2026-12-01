@@ -1,103 +1,85 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tiempo con Propósito</title>
-    <link rel="stylesheet" href="complementos/styles.css" />
-    <link rel="stylesheet" href="complementos/stylesIndex.css">
-  </head>
 
-  <body>
-    <div class="layout">
-      <aside class="sidebar">
-        <header class="encabezado-sidebar">
-          <h1 id="logo">Tiempo con Propósito</h1>
-          <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
-          <hr />
-          <h2>Perfil y Minutos</h2>
-        </header>
-        <nav id="menu-pasos" aria-label="Pasos del sistema">
-          <a href="index.html" aria-current="page" class="nav-btn active">1 · Perfil y presupuesto</a>
-          <a href="Prioridades.html" class="nav-btn" data-paso="2">2 · Prioridades</a>
-          <a href="RegistroYAgenda.html" class="nav-btn" data-paso="3">3 · Registro y agenda</a>
-          <a href="Auditoria.html" class="nav-btn" data-paso="4">4 · Auditoría</a>
-          <a href="RevisionSemanal.html" class="nav-btn" data-paso="5">5 · Revisión semanal</a>
-        </nav>
-      </aside>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiempo con Propósito</title>
+  <link rel="stylesheet" href="complementos/styles.css" />
+  <link rel="stylesheet" href="complementos/stylesIndex.css">
+</head>
 
-      <main class="contenido">
-        <div>
-          <label for="nombre">Nombre:</label>
-          <input type="text" id="nombre" placeholder="Nombre del usuario" />
-          <br />
-          <label for="ocupacion">Ocupacion:</label>
-          <input
-            type="text"
-            id="ocupacion"
-            placeholder="Estudiante / trabajador"
-          />
-          <br />
-          <label for="sueno">Horas de sueño:</label>
-          <input
-            type="number"
-            id="sueno"
-            min="0"
-            max="24"
-            step="0.5"
-            placeholder="8"
-          />
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="encabezado-sidebar">
+        <h1 id="logo">Tiempo con Propósito</h1>
+        <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
+        <hr />
+        <h2>Perfil y Minutos</h2>
+      </header>
+      <nav id="menu-pasos" aria-label="Pasos del sistema">
+        <a href="index.html" aria-current="page" class="nav-btn active">1 · Perfil y presupuesto</a>
+        <a href="Prioridades.html" class="nav-btn" data-paso="2">2 · Prioridades</a>
+        <a href="RegistroYAgenda.html" class="nav-btn" data-paso="3">3 · Registro y agenda</a>
+        <a href="Auditoria.html" class="nav-btn" data-paso="4">4 · Auditoría</a>
+        <a href="RevisionSemanal.html" class="nav-btn" data-paso="5">5 · Revisión semanal</a>
+      </nav>
+    </aside>
 
-          <fieldset>
-            <legend>Compromisos fijos</legend>
+    <main class="contenido">
+      <div class="seccion">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" placeholder="Nombre del usuario" />
+        <br />
+        <label for="ocupacion">Ocupacion:</label>
+        <input type="text" id="ocupacion" placeholder="Estudiante / trabajador" />
+        <br />
+        <label for="sueno">Horas de sueño:</label>
+        <input type="number" id="sueno" min="0" max="24" step="0.5" placeholder="8" />
 
-            <ul id="listaCompromisos"></ul>
+        <fieldset>
+          <legend>Compromisos fijos</legend>
 
-            <label for="nombreCompromiso">Nombre del compromiso:</label>
-            <input
-              type="text"
-              id="nombreCompromiso"
-              placeholder="Ej: Gimnasio"
-            />
+          <ul id="listaCompromisos"></ul>
 
-            <label for="minutosCompromiso">Minutos:</label>
-            <input
-              type="number"
-              id="minutosCompromiso"
-              placeholder="Ej: 90"
-              min="1"
-            />
+          <label for="nombreCompromiso">Nombre del compromiso:</label>
+          <input type="text" id="nombreCompromiso" placeholder="Ej: Gimnasio" /><br>
 
-            <button type="button" id="agregar">+ Agregar compromiso</button>
-          </fieldset>
-        </div>
+          <label for="minutosCompromiso">Minutos:</label>
+          <input type="number" id="minutosCompromiso" placeholder="Ej: 90" min="1" />
 
-        <div>
-          <h3>Presupuesto del día</h3>
+          <button type="button" id="agregar">+ Agregar compromiso</button>
+        </fieldset>
+      </div>
 
-          <p>1440 min totales</p>
+      <div class="seccion">
+        <h3>Presupuesto del día</h3>
 
-          <p><strong id="minutosSueño">0</strong> min sueño</p>
+        <p>1440 min totales</p>
 
-          <p><strong id="minutosCompromisosTotal">0</strong> min compromisos</p>
+        <p><strong id="minutosSueño">0</strong> min sueño</p>
 
-          <p>cambia tu vida</p>
+        <p><strong id="minutosCompromisosTotal">0</strong> min compromisos</p>
 
-          <hr />
+        <p>cambia tu vida</p>
 
-          <h3>Minutos disponibles</h3>
+        <hr />
 
-          <h1 id="disponibles">1440</h1>
+        <h3>Minutos disponibles</h3>
 
-          <progress id="progreso" value="progreso" max="100"></progress>
+        <h1 id="disponibles">1440</h1>
 
-          <p id="porcentaje">0% del día comprometido</p>
+        <progress id="progreso" value="progreso" max="100"></progress>
 
-          <p id="mensaje"></p>
-        </div>
-      </main>
-    </div>
-    <script src="complementos/global.js"></script>
-    <script src="complementos/script.js"></script>
-  </body>
+        <p id="porcentaje">0% del día comprometido</p>
+
+        <p id="mensaje"></p>
+      </div>
+    </main>
+  </div>
+  <script src="complementos/global.js"></script>
+  <script src="complementos/script.js"></script>
+</body>
+
 </html>

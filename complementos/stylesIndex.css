@@ -9,16 +9,25 @@
   overflow: hidden;
 }
 
-/* Fondo de la barra (Chrome, Safari, Edge) */
 #progreso::-webkit-progress-bar {
   background-color: #f7f7fa;
   border-radius: 10px;
 }
 
-/* Relleno del progreso (Chrome, Safari, Edge) */
 #progreso::-webkit-progress-value {
   background-color: #33df1c;
   border-radius: 10px;
   transition: width 0.3s ease;
 }
 
+.seccion{
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #8c8c8c;
+  background-color: #ececec;
+  color: #222222;
+  font-size: 13px;
+  font-weight: 600;
+}
