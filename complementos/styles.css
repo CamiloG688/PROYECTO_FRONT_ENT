@@ -3,7 +3,47 @@
     margin: 0;
     padding: 0;
   }
+  .contenido {
+    padding: 20px 25px;
+    flex: 1;
+  }
+  #inputNombre {
+  color: #e3bb95;
+  font-weight: 700;
+  text-transform: capitalize;
+  }
+  #tituloprimario {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  padding-left: 10px;
+  line-height: 1.2; 
   
+  }
+  .saludo {
+  background-color: rgba(255, 255, 255, 0.14); /* Caja suave de la foto */
+  color: #ffffff;
+  font-size: 0.95rem;
+  padding: 6px 10px; /* Más compacta para igualar la altura de línea de Auditoría */
+  border-radius: 6px;
+  margin: 0 0 4px 0; /* Misma separación abajo que #logo (14px) */
+  line-height: 1.2;
+  }
+  #logo {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0 0 22px 0; /* Misma separación abajo (14px) */
+  line-height: 1.2;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .encabezado-sidebar {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
   body {
     font-family: system-ui, -apple-system, sans-serif;
     background-color: #fefcdf;
@@ -16,11 +56,12 @@
   }
 
   .sidebar {
-    width: 240px;
+    width: 300px;
     background-color: #886044;
     padding: 20px 16px;
     border-right: 1px solid #e2e2e2;
     flex-shrink: 0;
+    
   }
 
   .sidebar h2 {
