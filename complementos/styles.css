@@ -54,6 +54,55 @@
     color: #ffffff;
   }
 
+  /*formulario regustroy agenda*/
+  
+  .main-content {
+    flex: 1;
+    padding: 24px 32px;
+  }
+  .main-content h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 20px;
+  }
+
+  .grid-contenido {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+    
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .error-msg {
+    display: block;
+    color: #c62828;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: -8px;
+    margin-bottom: 12px;
+  }
+
+  .btn-submit {
+    margin-top: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: #262626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+
+
   /* CSS DE CALENDARIO (HASTA LINEA 346) NO TOQUEN ESO GRACIAS LOS QUIERO:)*/
   .Calendario {
     padding: 20px;
