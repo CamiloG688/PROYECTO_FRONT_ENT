@@ -30,15 +30,21 @@
     <main class="contenido">
       <div id="seccion1" class="seccion">
 
-        <div id="seccion1_1">
-          <label for="nombre">Nombre:</label><br>
-          <input type="text" id="nombre" placeholder="Nombre del usuario" />
-          <br />
-          <label for="ocupacion">Ocupacion:</label><br>
-          <input type="text" id="ocupacion" placeholder="Estudiante / trabajador" />
-          <br />
-          <label for="sueno">Horas de sueño:</label><br>
-          <input type="number" id="sueno" min="0" max="24" step="0.5" placeholder="8" />
+        <div id="seccion1_1" class="datos-perfil">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Nombre del usuario">
+          </div>
+
+          <div class="campo">
+            <label for="ocupacion">Ocupación</label>
+            <input type="text" id="ocupacion" placeholder="Estudiante / trabajador">
+          </div>
+
+          <div class="campo">
+            <label for="sueno">Horas de sueño</label>
+            <input type="number" id="sueno" min="0" max="24" step="0.5" placeholder="8">
+          </div>
         </div>
 
 
@@ -47,13 +53,18 @@
 
           <ul id="listaCompromisos"></ul>
 
-          <label for="nombreCompromiso">Nombre del compromiso:</label>
-          <input type="text" id="nombreCompromiso" placeholder="Ej: Gimnasio" /><br>
+          <div class="campo">
+            <label for="nombreCompromiso">Nombre del compromiso:</label>
+            <input type="text" id="nombreCompromiso" placeholder="Ej: Gimnasio">
+          </div>
 
-          <label for="minutosCompromiso">Minutos:</label>
-          <input type="number" id="minutosCompromiso" placeholder="Ej: 90" min="1" /><br>
+          <div class="campo">
+            <label for="minutosCompromiso">Minutos:</label>
+            <input type="number" id="minutosCompromiso" placeholder="Ej: 90" min="1">
+          </div>
 
           <button type="button" id="agregar">+ Agregar compromiso</button>
+
         </fieldset>
       </div>
 
