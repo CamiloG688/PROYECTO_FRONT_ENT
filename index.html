@@ -28,15 +28,19 @@
     </aside>
 
     <main class="contenido">
-      <div class="seccion">
-        <label for="nombre">Nombre:</label>
-        <input type="text" id="nombre" placeholder="Nombre del usuario" />
-        <br />
-        <label for="ocupacion">Ocupacion:</label>
-        <input type="text" id="ocupacion" placeholder="Estudiante / trabajador" />
-        <br />
-        <label for="sueno">Horas de sueño:</label>
-        <input type="number" id="sueno" min="0" max="24" step="0.5" placeholder="8" />
+      <div id="seccion1" class="seccion">
+
+        <div id="seccion1_1">
+          <label for="nombre">Nombre:</label><br>
+          <input type="text" id="nombre" placeholder="Nombre del usuario" />
+          <br />
+          <label for="ocupacion">Ocupacion:</label><br>
+          <input type="text" id="ocupacion" placeholder="Estudiante / trabajador" />
+          <br />
+          <label for="sueno">Horas de sueño:</label><br>
+          <input type="number" id="sueno" min="0" max="24" step="0.5" placeholder="8" />
+        </div>
+
 
         <fieldset>
           <legend>Compromisos fijos</legend>
@@ -47,7 +51,7 @@
           <input type="text" id="nombreCompromiso" placeholder="Ej: Gimnasio" /><br>
 
           <label for="minutosCompromiso">Minutos:</label>
-          <input type="number" id="minutosCompromiso" placeholder="Ej: 90" min="1" />
+          <input type="number" id="minutosCompromiso" placeholder="Ej: 90" min="1" /><br>
 
           <button type="button" id="agregar">+ Agregar compromiso</button>
         </fieldset>
@@ -55,18 +59,17 @@
 
       <div class="seccion">
         <h3>Presupuesto del día</h3>
+        <br>
 
         <p>1440 min totales</p>
 
-        <p><strong id="minutosSueño">0</strong> min sueño</p>
+        <p><strong id="minutosSueño">-0</strong> min sueño</p>
 
-        <p><strong id="minutosCompromisosTotal">0</strong> min compromisos</p>
-
-        <p>cambia tu vida</p>
+        <p><strong id="minutosCompromisosTotal">-0</strong> min compromisos</p> <br>
 
         <hr />
 
-        <h3>Minutos disponibles</h3>
+        <h3 id="textoApoyo">Minutos disponibles</h3>
 
         <h1 id="disponibles">1440</h1>
 
