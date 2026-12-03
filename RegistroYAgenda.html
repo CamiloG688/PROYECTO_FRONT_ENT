@@ -41,64 +41,85 @@
         </nav>
       </aside>
 
-      <main class="main-content">
-      <h1>Registro de actividades</h1>
 
-      <div class="grid-contenido">
-        <section class="card form-card" aria-label="Formulario de actividad">
-          <form id="form-actividad">
-            <div class="campo">
-              <label for="nombre">Nombre *</label>
-              <input id="nombre" name="nombre" type="text" required>
-            </div>
+<main class="main-content">
 
-            <div class="campo">
-              <label for="fecha">Fecha *</label>
-              <input id="fecha" name="fecha" type="date" required>
-            </div>
+  <h1>Registro de actividades</h1>
 
-            <div class="fila-horas">
-              <div class="campo">
-                <label for="hora-inicio">Hora inicial *</label>
-                <input id="hora-inicio" name="hora_inicio" type="time" required>
-              </div>
-              <div class="campo">
-                <label for="hora-fin">Hora final *</label>
-                <input id="hora-fin" name="hora_fin" type="time" required>
-              </div>
-            </div>
+    <section class="act-contenedor">
+     <form id="form-actividad">
+     <div class="act-fila act-fila-2">
 
-            <small id="error-horas" class="error-msg" role="alert" hidden></small>
+      <div class="act-campo">
+        <label for="nombreAct">Nombre *</label>
+        <input type="text" id="nombreAct" name="nombreAct"
+        placeholder="Nombre de la actividad" required>
+      </div>
 
-            <div class="campo">
-              <label for="categoria">Categoría *</label>
-              <select id="categoria" name="categoria" required>
-                <option value="" selected disabled>Selecciona una categoría</option>
-                <option value="trabajo">Trabajo</option>
-                <option value="estudio">Estudio</option>
-                <option value="ocio">Ocio</option>
-                <option value="deporte">Deporte</option>
-              </select>
-            </div>
+      <div class="act-campo">
+        <label for="fecha">Fecha *</label>
+        <input type="date" id="fecha" name="fecha" required>
+      </div>
 
-            <div class="campo">
-              <label for="prioridad">Prioridad asociada</label>
-              <select id="prioridad" name="prioridad">
-                <option value="" selected>Sin prioridad</option>
-                <option value="alta">Alta</option>
-                <option value="media">Media</option>
-                <option value="baja">Baja</option>
-              </select>
-            </div>
-             
-            <button type="submit" id="btn-guardar" class="btn-submit">Guardar actividad</button>
-          </form>
-        </section>
+    </div>
+
+    <div class="act-fila act-fila-2">
+
+      <div class="act-campo">
+        <label for="hora-inicio">Hora inicial *</label>
+        <input type="time" id="hora-inicio"
+        name="hora_inicio" required>
+      </div>
+
+      <div class="act-campo">
+        <label for="hora-fin">Hora final *</label>
+        <input type="time" id="hora-fin"
+        name="hora_fin" required>
+      </div>
+
+    </div>
+
+    <div class="act-fila act-fila-2">
+
+      <div class="act-campo">
+        <label for="categoria">Categoría *</label>
+
+        <select id="categoria" name="categoria" required>
+          <option value="" disabled selected>Seleccionar</option>
+          <option value="academica">Académica</option>
+          <option value="trabajo">Trabajo</option>
+          <option value="ocio">Ocio</option>
+          <option value="deporte">Deporte</option>
+        </select>
+      </div>
+
+      <div class="act-campo">
+        <label for="prioridad">Prioridad asociada</label>
+
+        <select id="prioridad" name="prioridad">
+          <option value="">Sin prioridad</option>
+          <option value="1">Prioridad 1</option>
+          <option value="2">Prioridad 2</option>
+          <option value="3">Prioridad 3</option>
+        </select>
+      </div>
+
+    </div>
+
+    <button type="submit" class="act-guardar">
+      Guardar actividad
+    </button>
+
+  </form>
+
+</section>
+
 
               <!-- fin registro de actividades -->
 
       </main>
     </div>
+    
     <script src="complementos/global.js"></script>
     <script src="complementos/script.js"></script>
   </body>

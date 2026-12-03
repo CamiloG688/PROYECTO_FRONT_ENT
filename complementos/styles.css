@@ -107,12 +107,7 @@
     margin-bottom: 20px;
   }
 
-  .grid-contenido {
-    display: grid;
-    grid-template-columns: 360px 1fr;
-    gap: 28px;
-    align-items: start;
-  }
+    /*  borre esa clase  */
     
   .campo {
     display: flex;
