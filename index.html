@@ -1,126 +1,78 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tiempo con Propósito</title>
-    <link rel="stylesheet" href="complementos/styles.css" />
-    <link rel="stylesheet" href="complementos/stylesIndex.css" />
-  </head>
 
-  <body>
-    <div class="layout">
-      <aside class="sidebar">
-        <header class="encabezado-sidebar">
-          <h1 id="logo">Tiempo con Propósito</h1>
-          <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
-          <h2 id="tituloprimario">Perfil y Minutos</h2>
-        </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiempo con Propósito</title>
+  <link rel="stylesheet" href="complementos/styles.css" />
+  <link rel="stylesheet" href="complementos/stylesIndex.css">
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <header class="encabezado-sidebar">
+        <h1 id="logo">Tiempo con Propósito</h1>
+        <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
+        <h2 id="tituloprimario">Perfil y Minutos</h2>
+      </header>
 
         <!--cambio menu-->
-        <nav id="menu-pasos" aria-label="Pasos del sistema">
-          <a href="index.html" class="nav-btn active" aria-current="page"
-            >1 · Perfil y presupuesto</a
-          >
-          <a href="RegistroActividades.html" class="nav-btn" data-paso="2"
-            >2 · Registro Actividades</a
-          >
-          <a href="Auditoria.html" class="nav-btn" data-paso="3"
-            >3 · Auditoría</a
-          >
-          <a href="RevisionSemanal.html" class="nav-btn" data-paso="4"
-            >4 · Revisión semanal</a
-          >
-        </nav>
-      </aside>
+      <nav id="menu-pasos" aria-label="Pasos del sistema">
+        <a href="index.html"                class="nav-btn active" aria-current="page" >1 · Perfil y presupuesto</a>
+        <a href="RegistroActividades.html"  class="nav-btn" data-paso="2">2 · Registro Actividades</a>
+        <a href="Auditoria.html"            class="nav-btn" data-paso="3">3 · Auditoría</a>
+        <a href="RevisionSemanal.html"      class="nav-btn" data-paso="4">4 · Revisión semanal</a>
+      </nav>
 
-      <main class="contenido">
-        <div id="seccion1" class="seccion">
-          <div id="seccion1_1" class="datos-perfil">
-            <div class="campo">
-              <label for="nombre">Nombre</label>
-              <input type="text" id="nombre" placeholder="Nombre del usuario" />
-            </div>
+    </aside>
 
-<<<<<<< HEAD
     <main class="contenido">
       <header class="encabezado-pagina">
         <h1 class="titulo-pagina">Perfil y presupuesto</h1>
       </header>
 
       <div id="seccion1" class="seccion">
-=======
-            <div class="campo">
-              <label for="ocupacion">Ocupación</label>
-              <input
-                type="text"
-                id="ocupacion"
-                placeholder="Estudiante / trabajador"
-              />
-            </div>
->>>>>>> 84319425076eba4f5ced8e6da3e9be3cdca82a67
 
-            <div class="campo">
-              <label for="sueno">Horas de sueño</label>
-              <input
-                type="number"
-                id="sueno"
-                min="0"
-                max="24"
-                step="0.5"
-                placeholder="8"
-              />
-            </div>
+        <div id="seccion1_1" class="datos-perfil">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Nombre del usuario">
           </div>
 
-          <fieldset>
-            <legend>Compromisos fijos</legend>
+          <div class="campo">
+            <label for="ocupacion">Ocupación</label>
+            <input type="text" id="ocupacion" placeholder="Estudiante / trabajador">
+          </div>
 
-            <ul id="listaCompromisos"></ul>
-
-            <div class="campo">
-              <label for="nombreCompromiso">Nombre del compromiso:</label>
-              <input
-                type="text"
-                id="nombreCompromiso"
-                placeholder="Ej: Gimnasio"
-              />
-            </div>
-
-            <div class="campo">
-              <label for="minutosCompromiso">Minutos:</label>
-              <input
-                type="number"
-                id="minutosCompromiso"
-                placeholder="Ej: 90"
-                min="1"
-              />
-            </div>
-
-            <button type="button" id="agregar">+ Agregar compromiso</button>
-          </fieldset>
+          <div class="campo">
+            <label for="sueno">Horas de sueño</label>
+            <input type="number" id="sueno" min="0" max="24" step="0.5" placeholder="8">
+          </div>
         </div>
 
-        <div class="seccion">
-          <h3>Presupuesto del día</h3>
-          <br />
 
-          <p>1440 min totales</p>
+        <fieldset>
+          <legend>Compromisos fijos</legend>
 
-          <p><strong id="minutosSueño">-0</strong> min sueño</p>
+          <ul id="listaCompromisos"></ul>
 
-          <p>
-            <strong id="minutosCompromisosTotal">-0</strong> min compromisos
-          </p>
-          <br />
+          <div class="campo">
+            <label for="nombreCompromiso">Nombre del compromiso:</label>
+            <input type="text" id="nombreCompromiso" placeholder="Ej: Gimnasio">
+          </div>
 
-          <hr />
+          <div class="campo">
+            <label for="minutosCompromiso">Minutos:</label>
+            <input type="number" id="minutosCompromiso" placeholder="Ej: 90" min="1">
+          </div>
 
-          <h3 id="textoApoyo">Minutos disponibles</h3>
+          <button type="button" id="agregar">+ Agregar compromiso</button>
 
-          <h1 id="disponibles">1440</h1>
+        </fieldset>
+      </div>
 
-<<<<<<< HEAD
       <div class="seccion">
         <h2>Presupuesto del día</h2>
 
@@ -147,17 +99,3 @@
 </body>
 
 </html>
-=======
-          <progress id="progreso" value="progreso" max="100"></progress>
-
-          <p id="porcentaje">0% del día comprometido</p>
-
-          <p id="mensaje"></p>
-        </div>
-      </main>
-    </div>
-    <script src="complementos/global.js"></script>
-    <script src="complementos/script.js"></script>
-  </body>
-</html>
->>>>>>> 84319425076eba4f5ced8e6da3e9be3cdca82a67

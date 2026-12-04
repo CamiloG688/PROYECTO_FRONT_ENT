@@ -17,110 +17,101 @@
           <h2 id="tituloprimario">Registro Actividades</h2>
         </header>
 
-        <!--cambio menu-->
+          <!--cambio menu-->
         <nav id="menu-pasos" aria-label="Pasos del sistema">
-          <a href="index.html" class="nav-btn" data-paso="1"
-            >1 · Perfil y presupuesto</a
-          >
-          <a
-            href="RegistroActividades.html"
-            class="nav-btn active"
-            aria-current="page"
-            >2 · Registro Actividades</a
-          >
-          <a href="Auditoria.html" class="nav-btn" data-paso="3"
-            >3 · Auditoría</a
-          >
-          <a href="RevisionSemanal.html" class="nav-btn" data-paso="4"
-            >4 · Revisión semanal</a
-          >
+          <a href="index.html"                class="nav-btn" data-paso="1">1 · Perfil y presupuesto</a>
+          <a href="RegistroActividades.html"  class="nav-btn active" aria-current="page" >2 · Registro Actividades</a>
+          <a href="Auditoria.html"            class="nav-btn" data-paso="3">3 · Auditoría</a>
+          <a href="RevisionSemanal.html"      class="nav-btn" data-paso="4">4 · Revisión semanal</a>
         </nav>
+
       </aside>
 
       <main class="main-content">
-<<<<<<< HEAD
 
         <h1 class="titulo-pagina">Registro de actividades</h1>
-=======
-        <h1>Registro de actividades</h1>
->>>>>>> 84319425076eba4f5ced8e6da3e9be3cdca82a67
 
-        <section class="act-contenedor">
-          <form id="form-actividad">
-            <div class="act-fila act-fila-2">
-              <div class="act-campo">
-                <label for="nombreAct">Nombre *</label>
-                <input
-                  type="text"
-                  id="nombreAct"
-                  name="nombreAct"
-                  placeholder="Nombre de la actividad"
-                  required
-                />
+          <section class="act-contenedor">
+            <form id="form-actividad">
+              
+              <div class="act-fila act-fila-2">
+
+                <div class="act-campo">
+                  <label for="nombreAct">Nombre *</label>
+                  <input type="text" id="nombreAct" name="nombreAct"
+                  placeholder="Nombre de la actividad" required>
+                </div>
+
+                <div class="act-campo">
+                  <label for="fecha">Fecha *</label>
+                  <input type="date" id="fecha" name="fecha" required>
+                </div>
+
               </div>
 
-              <div class="act-campo">
-                <label for="fecha">Fecha *</label>
-                <input type="date" id="fecha" name="fecha" required />
-              </div>
-            </div>
+              <div class="act-fila act-fila-2">
 
-            <div class="act-fila act-fila-2">
-              <div class="act-campo">
-                <label for="hora-inicio">Hora inicial *</label>
-                <input
-                  type="time"
-                  id="hora-inicio"
-                  name="hora_inicio"
-                  required
-                />
-              </div>
+                <div class="act-campo">
+                  <label for="hora-inicio">Hora inicial *</label>
+                  <input type="time" id="hora-inicio"
+                  name="hora_inicio" required>
+                </div>
 
-              <div class="act-campo">
-                <label for="hora-fin">Hora final *</label>
-                <input type="time" id="hora-fin" name="hora_fin" required />
-              </div>
-            </div>
+                <div class="act-campo">
+                  <label for="hora-fin">Hora final *</label>
+                  <input type="time" id="hora-fin"
+                  name="hora_fin" required>
+                </div>
 
-            <div class="act-fila act-fila-2">
-              <div class="act-campo">
-                <label for="categoria">Categoría *</label>
-
-                <select id="categoria" name="categoria" required>
-                  <option value="" disabled selected>Seleccionar</option>
-                  <option value="academica">Académica</option>
-                  <option value="trabajo">Trabajo</option>
-                  <option value="ocio">Ocio</option>
-                  <option value="deporte">Deporte</option>
-                </select>
               </div>
 
-              <div class="act-campo">
-                <label for="prioridad">Prioridad asociada</label>
+              <div class="act-fila act-fila-2">
 
-                <select id="prioridad" name="prioridad">
-                  <option value="">Sin prioridad</option>
-                  <option value="1">ALta (1)</option>
-                  <option value="2">media (2)</option>
-                  <option value="3">baja (3)</option>
-                </select>
+                <div class="act-campo">
+                  <label for="categoria">Categoría *</label>
+
+                  <select id="categoria" name="categoria" required>
+                    <option value="" disabled selected>Seleccionar</option>
+                    <option value="academica">Académica</option>
+                    <option value="trabajo">Trabajo</option>
+                    <option value="ocio">Ocio</option>
+                    <option value="deporte">Deporte</option>
+                  </select>
+                </div>
+
+                <div class="act-campo">
+                  <label for="prioridad">Prioridad asociada</label>
+
+                  <select id="prioridad" name="prioridad">
+                    <option value="">Sin prioridad</option>
+                    <option value="1">ALta (1)</option>
+                    <option value="2">media (2)</option>
+                    <option value="3">baja (3)</option>
+                  </select>
+                </div>
+
               </div>
-            </div>
 
-            <p class="act-ayuda" id="errorHora" hidden>
-              La hora final debe ser mayor que la hora inicial.
-            </p>
+              <p class="act-ayuda" id="errorHora" hidden>
+                La hora final debe ser mayor que la hora inicial.
+              </p>
 
-            <button type="submit" class="act-guardar">Guardar actividad</button>
+              <button type="submit" class="act-guardar">
+                Guardar actividad
+              </button>
 
-            <p class="act-estado" id="mensaje"></p>
-          </form>
-        </section>
+              <p class="act-estado" id="mensaje"></p>
+
+            </form>
+
+          </section>
+
 
         <!-- fin registro de actividades -->
+
       </main>
     </div>
-
+    
     <script src="complementos/global.js"></script>
     <script src="complementos/registro.js"></script>
   </body>
