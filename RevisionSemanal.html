@@ -15,7 +15,7 @@
             <h1 id="logo">Tiempo con Propósito</h1>
             <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
             <hr />
-            <h2>Revisión Semanal</h2>
+            <h2>Revisión semanal</h2>
           </header>
 
           <!--cambio menu-->
@@ -31,7 +31,7 @@
 
       <main class="contenido">
         <div class="encabezado-pagina">
-          <h1>4 · Revisión Semanal</h1>
+          <h1 class="titulo-pagina">Revisión semanal</h1>
         </div>
 
         <section class="Calendario" aria-labelledby="tituloPeriodo">
@@ -49,7 +49,10 @@
             </div>
           </div>
 
-          <p id="resumenPeriodo" class="cal-resumen"></p>
+          <div class="cal-resumen-fila">
+            <p id="resumenPeriodo" class="cal-resumen"></p>
+            <a id="registrarVacio" class="cal-registrar" href="RegistroActividades.html" hidden>+ Registrar actividad</a>
+          </div>
 
           <div id="cabeceraSemana" class="cal-semana" aria-hidden="true" hidden>
             <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>

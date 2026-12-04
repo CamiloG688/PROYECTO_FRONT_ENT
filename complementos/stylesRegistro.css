@@ -4,18 +4,19 @@
     --act-oliva: #878145;
     --act-vino: #87454b;
     --act-verde: #6c8547;
-    --act-fondo: #fffef9;
-    --act-borde: #d8c9b8;
-    --act-tinta: #3a2e26;
-    --act-suave: #6b5b4e;
+    --act-fondo: var(--tarjeta);
+    --act-borde: var(--borde);
+    --act-tinta: var(--tinta);
+    --act-suave: var(--suave);
 
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 24px;
+    max-width: 720px;
+    margin: 20px 0 0;
+    padding: 28px;
     background: var(--act-fondo);
     color: var(--act-tinta);
     border: 1px solid var(--act-borde);
-    border-radius: 16px;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
   }
 
   .act-fila {
@@ -112,7 +113,7 @@
     margin-top: 14px;
     font-weight: 700;
     text-align: center;
-    color: rgb(25, 97, 25);
+    color: var(--act-verde);
     }
 
 

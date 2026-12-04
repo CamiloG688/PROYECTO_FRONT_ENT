@@ -30,6 +30,10 @@
     </aside>
 
     <main class="contenido">
+      <header class="encabezado-pagina">
+        <h1 class="titulo-pagina">Perfil y presupuesto</h1>
+      </header>
+
       <div id="seccion1" class="seccion">
 
         <div id="seccion1_1" class="datos-perfil">
@@ -71,22 +75,19 @@
       </div>
 
       <div class="seccion">
-        <h3>Presupuesto del día</h3>
-        <br>
+        <h2>Presupuesto del día</h2>
 
-        <p>1440 min totales</p>
-
-        <p><strong id="minutosSueño">-0</strong> min sueño</p>
-
-        <p><strong id="minutosCompromisosTotal">-0</strong> min compromisos</p> <br>
-
-        <hr />
+        <ul class="desglose">
+          <li><span>Minutos totales</span><strong>1440 min</strong></li>
+          <li><span>Sueño</span><strong><span id="minutosSueño">0</span> min</strong></li>
+          <li><span>Compromisos fijos</span><strong><span id="minutosCompromisosTotal">0</span> min</strong></li>
+        </ul>
 
         <h3 id="textoApoyo">Minutos disponibles</h3>
 
-        <h1 id="disponibles">1440</h1>
+        <p class="cifra"><span id="disponibles">1440</span><small>min</small></p>
 
-        <progress id="progreso" value="progreso" max="100"></progress>
+        <progress id="progreso" value="0" max="100" aria-label="Porcentaje del día comprometido"></progress>
 
         <p id="porcentaje">0% del día comprometido</p>
 

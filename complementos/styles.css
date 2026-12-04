@@ -1,140 +1,200 @@
+/* ===== ESTILOS PRINCIPALES · Tiempo con Propósito =====
+   Paleta del proyecto:
+   #886044 marrón · #878145 oliva · #87454b vino · #6c8547 verde
+   Menú lateral en vino; el resto en crema con acentos de la paleta. */
+:root {
+  --marron: #886044;
+  --marron-oscuro: #6f4c35;
+  --oliva: #878145;
+  --vino: #87454b;
+  --verde: #6c8547;
+
+  --crema: #f8f4ee;
+  --arena: #efe6da;
+  --tinta: #2e2a26;
+  --suave: #6b625a;
+  --borde: #d8c9b8;
+  --tarjeta: #fffefb;
+
+  --radio: 14px;
+  --sombra: 0 4px 14px rgba(46, 42, 38, 0.06);
+}
+
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  .contenido {
-    padding: 20px 25px;
-    flex: 1;
-  }
-  #inputNombre {
-  color: #e3bb95;
-  font-weight: 700;
-  text-transform: capitalize;
-  }
-  #tituloprimario {
-  color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 700;
+  box-sizing: border-box;
   margin: 0;
-  padding-left: 10px;
-  line-height: 1.2; 
-  
-  }
-  .saludo {
-  background-color: rgba(255, 255, 255, 0.14); /* Caja suave de la foto */
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--crema);
+  color: var(--tinta);
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Contenedor común de las 4 páginas */
+.contenido,
+.main-content {
+  flex: 1;
+  min-width: 0;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px;
+}
+
+/* Título común de página */
+.titulo-pagina {
+  margin-bottom: 8px;
+  padding-bottom: 10px;
+  color: var(--tinta);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid var(--borde);
+}
+
+/* ----- Barra lateral (vino) ----- */
+.sidebar {
+  width: 300px;
+  padding: 20px 16px;
+  background-color: var(--vino);
   color: #ffffff;
-  font-size: 0.95rem;
-  padding: 6px 10px; /* Más compacta para igualar la altura de línea de Auditoría */
-  border-radius: 6px;
-  margin: 0 0 4px 0; /* Misma separación abajo que #logo (14px) */
-  line-height: 1.2;
-  }
-  #logo {
+  flex-shrink: 0;
+}
+
+.encabezado-sidebar {
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#logo {
+  margin: 0 0 22px 0;
+  padding-bottom: 12px;
   color: #ffffff;
   font-size: 1.25rem;
   font-weight: 800;
-  margin: 0 0 22px 0; /* Misma separación abajo (14px) */
   line-height: 1.2;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  }
-  .encabezado-sidebar {
-  padding-bottom: 14px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  }
+  border-bottom: 3px solid var(--crema);
+}
 
-  body {
-    font-family: system-ui, -apple-system, sans-serif;
-    background-color: #fefcdf;
-    color: #111111;
-  }
+.saludo {
+  margin: 0 0 4px 0;
+  padding: 6px 10px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  border-radius: 6px;
+}
 
-  .layout {
-    display: flex;
-    min-height: 100vh;
-  }
+#inputNombre {
+  color: #f1d9bf;
+  font-weight: 700;
+  text-transform: capitalize;
+}
 
-  .sidebar {
-    width: 300px;
-    background-color: #886044;
-    padding: 20px 16px;
-    border-right: 1px solid #e2e2e2;
-    flex-shrink: 0;
-    
-  }
+#tituloprimario {
+  margin: 0;
+  padding-left: 10px;
+  color: var(--crema);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
 
-  .sidebar h2 {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 18px;
-  }
+.sidebar h2 {
+  margin-bottom: 18px;
+  color: var(--crema);
+  font-size: 16px;
+  font-weight: 700;
+}
 
-  #menu-pasos {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+.sidebar hr {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+}
 
-  .nav-btn {
-    width: 100%;
-    text-align: left;
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid #8c8c8c;
-    background-color: #ececec;
-    color: #222222;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
+/* ----- Menú de pasos ----- */
+#menu-pasos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
 
-  .nav-btn.active {
-    background-color: #262626;
-    border-color: #262626;
-    color: #ffffff;
-  }
+.nav-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
 
-  /*formulario regustroy agenda*/
-  
-  .main-content {
-    flex: 1;
-    padding: 24px 32px;
-  }
-  .main-content h1 {
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 20px;
-  }
+.nav-btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
 
-    /*  borre esa clase  */
-    
-  .campo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
+.nav-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
 
-  .error-msg {
-    display: block;
-    color: #c62828;
-    font-size: 12px;
-    font-weight: 600;
-    margin-top: -8px;
-    margin-bottom: 12px;
-  }
+.nav-btn.active {
+  background-color: var(--crema);
+  border-color: var(--crema);
+  box-shadow: inset 5px 0 0 var(--oliva);
+  color: var(--vino);
+  font-weight: 800;
+}
 
-  .btn-submit {
-    margin-top: 8px;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 6px;
-    background-color: #262626;
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
+/* ----- Formularios (registro y agenda) ----- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
 
+.error-msg {
+  display: block;
+  margin-top: -8px;
+  margin-bottom: 12px;
+  color: var(--vino);
+  font-size: 12px;
+  font-weight: 600;
+}
 
+.btn-submit {
+  margin-top: 8px;
+  padding: 11px 18px;
+  background-color: var(--marron);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-submit:hover {
+  background-color: var(--marron-oscuro);
+}
+
+.btn-submit:focus-visible {
+  outline: 3px solid rgba(136, 96, 68, 0.5);
+  outline-offset: 2px;
+}

@@ -17,6 +17,7 @@
 
   const titulo = document.getElementById("tituloPeriodo");
   const resumen = document.getElementById("resumenPeriodo");
+  const enlaceRegistrar = document.getElementById("registrarVacio");
   const cuadricula = document.getElementById("cuadricula");
   const cabeceraSemana = document.getElementById("cabeceraSemana");
   const botonAnterior = document.getElementById("periodoAnterior");
@@ -232,6 +233,11 @@
       ? `Aún no hay actividades registradas ${alcance}.`
       : `${textoActividades(enPeriodo.length)} · ${formatoDuracion(totalMinutos(enPeriodo))} registrados ${alcance}.`;
 
+    // Periodo sin actividades: un solo mensaje + botón, en vez de 7 tarjetas "vacías"
+    const vacio = enPeriodo.length === 0;
+    cuadricula.classList.toggle("periodo-vacio", vacio);
+    if (enlaceRegistrar) enlaceRegistrar.hidden = !vacio;
+
     for (const boton of botonesVista) {
       boton.setAttribute("aria-pressed", String(boton.dataset.vista === estado.vista));
     }
@@ -245,6 +251,7 @@
     dibujar();
   }
 
+  /* ---------- Eventos ---------- */
 
   botonAnterior.addEventListener("click", () => mover(-1));
   botonSiguiente.addEventListener("click", () => mover(1));
