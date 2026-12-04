@@ -96,6 +96,21 @@ document.addEventListener("DOMContentLoaded", () => {
       });
   }
 
+  function validarDecision(decision, nuevaMeta, tiempoActual) {
+    if (decision === "") {
+      return "Elige una opción.";
+    }
+
+    const metaValida =
+      Number.isInteger(nuevaMeta) && nuevaMeta >= 1 && nuevaMeta < tiempoActual;
+
+    if (decision === "reducir" && !metaValida) {
+      return `La meta debe ser un número entero menor que ${tiempoActual} y mayor que 0.`;
+    }
+
+    return "";
+  }
+
   function crearTarjeta(actividad) {
     const tiempoActual = Datos.minutos(actividad);
     let decision = actividad.evaluada ? actividad.decision : "";
@@ -104,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
     item.className = "tarjeta";
     item.dataset.decision = decision;
 
-    // Estructura fija; los textos del usuario se agregan con textContent
     item.innerHTML = `
       <h3></h3>
       <p class="suave"></p>
@@ -113,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <button type="button" value="reducir">Reducir</button>
         <button type="button" value="eliminar">Eliminar</button>
       </div>
-      <input type="number" class="input-meta" placeholder="Nueva meta en minutos" aria-label="Nueva meta en minutos">
+      <input type="number" class="input-meta" placeholder="Nueva meta en minutos">
       <button type="button" class="boton btn-guardar">Guardar</button>
       <p class="estado" role="status"></p>
     `;
@@ -128,6 +142,10 @@ document.addEventListener("DOMContentLoaded", () => {
       `${actividad.categoria} · ${actividad.fecha} · ${tiempoActual} min` +
       (actividad.prioridad ? "" : " · sin prioridad");
 
+    inputMeta.setAttribute(
+      "aria-label",
+      `Nueva meta en minutos para ${actividad.nombre}`,
+    );
     inputMeta.min = 1;
     inputMeta.max = tiempoActual - 1;
     inputMeta.value = actividad.meta ?? "";
@@ -153,20 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     btnGuardar.addEventListener("click", () => {
       const nuevaMeta = Number(inputMeta.value);
-      let error = "";
-
-      if (decision === "") {
-        error = "Elige una opción.";
-      } else if (
-        decision === "reducir" &&
-        !(
-          Number.isInteger(nuevaMeta) &&
-          nuevaMeta >= 1 &&
-          nuevaMeta < tiempoActual
-        )
-      ) {
-        error = `La meta debe ser un número entero menor que ${tiempoActual} y mayor que 0.`;
-      }
+      const error = validarDecision(decision, nuevaMeta, tiempoActual);
 
       estadoGuardado.classList.toggle("error", error !== "");
       if (error !== "") {
