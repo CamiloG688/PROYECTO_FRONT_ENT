@@ -99,6 +99,22 @@
     outline: 3px solid rgba(136, 96, 68, 0.5);
     outline-offset: 2px;
   }
+    /* Error de horas */
+    .act-ayuda {
+    margin-bottom: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--act-vino);
+    }
+
+    /* Mensaje "Actividad guardada" */
+    .act-estado {
+    margin-top: 14px;
+    font-weight: 700;
+    text-align: center;
+    color: rgb(25, 97, 25);
+    }
+
 
   @media (max-width: 480px) {
     .act-contenedor {
