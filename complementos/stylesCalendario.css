@@ -289,7 +289,7 @@
   opacity: 0.45;
 }
 
-/* Periodo sin actividades: se ocultan los "Sin actividades" repetidos */
+/* se ocultan los "Sin actividades"  */
 .periodo-vacio .dia-vacio {
   display: none;
 }
@@ -298,4 +298,139 @@
   min-height: 150px;
   background: transparent;
   border-style: dashed;
+}
+@media (max-width: 1024px) {
+  .cal-cuadricula.vista-semana {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .dia-semana {
+    min-height: 220px;
+  }
+}
+
+/* Tablets  */
+@media (max-width: 768px) {
+  .cal-barra {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cal-vista {
+    align-self: center;
+  }
+
+  .cal-nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .cal-nav h2 {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+
+  .cal-resumen-fila {
+    justify-content: space-between;
+  }
+
+  .cal-cuadricula.vista-semana {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dia-semana {
+    min-height: 180px;
+  }
+
+  .cal-semana,
+  .cal-cuadricula.vista-mes {
+    gap: 4px;
+  }
+
+  .dia-mes {
+    min-height: 72px;
+    padding: 6px;
+  }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+  .Calendario {
+    padding: 8px 0;
+  }
+
+  .cal-vista {
+    width: 100%;
+  }
+
+  .cal-vista button {
+    flex: 1;
+    padding: 8px 10px;
+  }
+
+  .cal-nav {
+    gap: 6px;
+  }
+
+  .cal-nav h2 {
+    font-size: 15px;
+  }
+
+  .cal-nav button {
+    padding: 0 10px;
+  }
+
+  .cal-resumen-fila {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .cal-registrar {
+    text-align: center;
+  }
+
+  /* Vista semana*/
+  .cal-cuadricula.vista-semana {
+    grid-template-columns: 1fr;
+  }
+
+  .dia-semana {
+    min-height: auto;
+  }
+
+  .periodo-vacio .dia-semana {
+    min-height: auto;
+  }
+
+  /* Vista mes*/
+  .cal-semana span {
+    font-size: 11px;
+  }
+
+  .cal-semana,
+  .cal-cuadricula.vista-mes {
+    gap: 3px;
+  }
+
+  .dia-mes {
+    align-items: center;
+    min-height: 52px;
+    padding: 4px 2px;
+    border-radius: 8px;
+  }
+
+  .dia-mes .dia-numero {
+    font-size: 14px;
+  }
+
+  .dia-badge {
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+
+  .dia-minutos {
+    display: none;
+  }
 }
