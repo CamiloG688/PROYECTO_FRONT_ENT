@@ -28,86 +28,92 @@
 
       </aside>
 
+      <main class="main-content">
 
-<main class="main-content">
+        <h1>Registro de actividades</h1>
 
-  <h1>Registro de actividades</h1>
+          <section class="act-contenedor">
+            <form id="form-actividad">
+              
+              <div class="act-fila act-fila-2">
 
-    <section class="act-contenedor">
-     <form id="form-actividad">
-     <div class="act-fila act-fila-2">
+                <div class="act-campo">
+                  <label for="nombreAct">Nombre *</label>
+                  <input type="text" id="nombreAct" name="nombreAct"
+                  placeholder="Nombre de la actividad" required>
+                </div>
 
-      <div class="act-campo">
-        <label for="nombreAct">Nombre *</label>
-        <input type="text" id="nombreAct" name="nombreAct"
-        placeholder="Nombre de la actividad" required>
-      </div>
+                <div class="act-campo">
+                  <label for="fecha">Fecha *</label>
+                  <input type="date" id="fecha" name="fecha" required>
+                </div>
 
-      <div class="act-campo">
-        <label for="fecha">Fecha *</label>
-        <input type="date" id="fecha" name="fecha" required>
-      </div>
+              </div>
 
-    </div>
+              <div class="act-fila act-fila-2">
 
-    <div class="act-fila act-fila-2">
+                <div class="act-campo">
+                  <label for="hora-inicio">Hora inicial *</label>
+                  <input type="time" id="hora-inicio"
+                  name="hora_inicio" required>
+                </div>
 
-      <div class="act-campo">
-        <label for="hora-inicio">Hora inicial *</label>
-        <input type="time" id="hora-inicio"
-        name="hora_inicio" required>
-      </div>
+                <div class="act-campo">
+                  <label for="hora-fin">Hora final *</label>
+                  <input type="time" id="hora-fin"
+                  name="hora_fin" required>
+                </div>
 
-      <div class="act-campo">
-        <label for="hora-fin">Hora final *</label>
-        <input type="time" id="hora-fin"
-        name="hora_fin" required>
-      </div>
+              </div>
 
-    </div>
+              <div class="act-fila act-fila-2">
 
-    <div class="act-fila act-fila-2">
+                <div class="act-campo">
+                  <label for="categoria">Categoría *</label>
 
-      <div class="act-campo">
-        <label for="categoria">Categoría *</label>
+                  <select id="categoria" name="categoria" required>
+                    <option value="" disabled selected>Seleccionar</option>
+                    <option value="academica">Académica</option>
+                    <option value="trabajo">Trabajo</option>
+                    <option value="ocio">Ocio</option>
+                    <option value="deporte">Deporte</option>
+                  </select>
+                </div>
 
-        <select id="categoria" name="categoria" required>
-          <option value="" disabled selected>Seleccionar</option>
-          <option value="academica">Académica</option>
-          <option value="trabajo">Trabajo</option>
-          <option value="ocio">Ocio</option>
-          <option value="deporte">Deporte</option>
-        </select>
-      </div>
+                <div class="act-campo">
+                  <label for="prioridad">Prioridad asociada</label>
 
-      <div class="act-campo">
-        <label for="prioridad">Prioridad asociada</label>
+                  <select id="prioridad" name="prioridad">
+                    <option value="">Sin prioridad</option>
+                    <option value="1">ALta (1)</option>
+                    <option value="2">media (2)</option>
+                    <option value="3">baja (3)</option>
+                  </select>
+                </div>
 
-        <select id="prioridad" name="prioridad">
-          <option value="">Sin prioridad</option>
-          <option value="1">ALta (1)</option>
-          <option value="2">media (2)</option>
-          <option value="3">baja (3)</option>
-        </select>
-      </div>
+              </div>
 
-    </div>
+              <p class="act-ayuda" id="errorHora" hidden>
+                La hora final debe ser mayor que la hora inicial.
+              </p>
 
-    <button type="submit" class="act-guardar">
-      Guardar actividad
-    </button>
+              <button type="submit" class="act-guardar">
+                Guardar actividad
+              </button>
 
-  </form>
+              <p class="act-estado" id="mensaje"></p>
 
-</section>
+            </form>
+
+          </section>
 
 
-   <!-- fin registro de actividades -->
+        <!-- fin registro de actividades -->
 
       </main>
     </div>
     
     <script src="complementos/global.js"></script>
-    <script src="complementos/script.js"></script>
+    <script src="complementos/registro.js"></script>
   </body>
 </html>
