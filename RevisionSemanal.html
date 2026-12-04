@@ -11,26 +11,30 @@
   <body>
     <div class="layout">
       <aside class="sidebar">
-          <header class="encabezado-sidebar">
-            <h1 id="logo">Tiempo con Propósito</h1>
-            <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
-<<<<<<< HEAD
-            <h2 id="tituloprimario">Revision Semanal</h2>
-=======
-            <hr />
-            <h2>Revisión Semanal</h2>
->>>>>>> 8091242d8b4161727476b098866809c90dd05b57
-          </header>
+        <header class="encabezado-sidebar">
+          <h1 id="logo">Tiempo con Propósito</h1>
+          <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
+          <h2 id="tituloprimario">Revision Semanal</h2>
+        </header>
 
-          <!--cambio menu-->
+        <!--cambio menu-->
         <nav id="menu-pasos" aria-label="Pasos del sistema">
-          <a href="index.html"                class="nav-btn" data-paso="1">1 · Perfil y presupuesto</a>
-          <a href="RegistroActividades.html"  class="nav-btn" data-paso="2">2 · Registro Actividades</a>
-          <a href="Auditoria.html"            class="nav-btn" data-paso="3">3 · Auditoría</a>
-          <a href="RevisionSemanal.html"      class="nav-btn active" aria-current="page">4 · Revisión semanal</a>
+          <a href="index.html" class="nav-btn" data-paso="1"
+            >1 · Perfil y presupuesto</a
+          >
+          <a href="RegistroActividades.html" class="nav-btn" data-paso="2"
+            >2 · Registro Actividades</a
+          >
+          <a href="Auditoria.html" class="nav-btn" data-paso="3"
+            >3 · Auditoría</a
+          >
+          <a
+            href="RevisionSemanal.html"
+            class="nav-btn active"
+            aria-current="page"
+            >4 · Revisión semanal</a
+          >
         </nav>
-
-
       </aside>
 
       <main class="contenido">
@@ -41,14 +45,30 @@
         <section class="Calendario" aria-labelledby="tituloPeriodo">
           <div class="cal-barra">
             <div class="cal-vista" role="group" aria-label="Tipo de vista">
-              <button type="button" data-vista="semana" aria-pressed="true">Semana</button>
-              <button type="button" data-vista="mes" aria-pressed="false">Mes</button>
+              <button type="button" data-vista="semana" aria-pressed="true">
+                Semana
+              </button>
+              <button type="button" data-vista="mes" aria-pressed="false">
+                Mes
+              </button>
             </div>
 
             <div class="cal-nav">
-              <button type="button" id="periodoAnterior" aria-label="Periodo anterior">&lsaquo;</button>
+              <button
+                type="button"
+                id="periodoAnterior"
+                aria-label="Periodo anterior"
+              >
+                &lsaquo;
+              </button>
               <h2 id="tituloPeriodo" aria-live="polite"></h2>
-              <button type="button" id="periodoSiguiente" aria-label="Periodo siguiente">&rsaquo;</button>
+              <button
+                type="button"
+                id="periodoSiguiente"
+                aria-label="Periodo siguiente"
+              >
+                &rsaquo;
+              </button>
               <button type="button" id="irHoy" class="cal-hoy">Hoy</button>
             </div>
           </div>
@@ -56,7 +76,8 @@
           <p id="resumenPeriodo" class="cal-resumen"></p>
 
           <div id="cabeceraSemana" class="cal-semana" aria-hidden="true" hidden>
-            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span
+            ><span>Vie</span><span>Sáb</span><span>Dom</span>
           </div>
 
           <div id="cuadricula" class="cal-cuadricula"></div>
