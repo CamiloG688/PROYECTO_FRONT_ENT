@@ -12,6 +12,35 @@ const barraProgreso = document.getElementById("progreso");
 const porcentajeTexto = document.getElementById("porcentaje");
 
 let totalMinutosCompromisos = 0;
+let compromisos = [];
+
+function guardar() {
+  localStorage.setItem(
+    "presupuestoTiempo",
+    JSON.stringify({ horasSueno: inputSueno.value, compromisos })
+  );
+}
+
+function cargar() {
+  const datos = JSON.parse(localStorage.getItem("presupuestoTiempo"));
+  if (!datos) return;
+
+  inputSueno.value = datos.horasSueno;
+
+  datos.compromisos.forEach((c) => {
+    pintarItem(c.nombre, c.minutos);
+    compromisos.push(c);
+    totalMinutosCompromisos += c.minutos;
+  });
+
+  totalCompromisosTexto.textContent = totalMinutosCompromisos;
+}
+
+function pintarItem(nombre, minutos) {
+  const nuevoItem = document.createElement("li");
+  nuevoItem.textContent = `${nombre} - ${minutos} min`;
+  lista.appendChild(nuevoItem);
+}
 
 function actualizarPresupuesto() {
   const horasSueno = Number(inputSueno.value) || 0;
@@ -29,7 +58,10 @@ function actualizarPresupuesto() {
 }
 
 if (inputSueno) {
-  inputSueno.addEventListener("input", actualizarPresupuesto);
+  inputSueno.addEventListener("input", () => {
+    actualizarPresupuesto();
+    guardar();
+  });
 }
 
 if (botonAgregar) {
@@ -41,9 +73,8 @@ if (botonAgregar) {
       return;
     }
 
-    const nuevoItem = document.createElement("li");
-    nuevoItem.textContent = `${nombre} - ${minutos} min`;
-    lista.appendChild(nuevoItem);
+    pintarItem(nombre, minutos);
+    compromisos.push({ nombre, minutos });
 
     totalMinutosCompromisos += minutos;
     totalCompromisosTexto.textContent = totalMinutosCompromisos;
@@ -52,5 +83,10 @@ if (botonAgregar) {
     inputMinutos.value = "";
 
     actualizarPresupuesto();
+    guardar();
   });
 }
+
+cargar();
+actualizarPresupuesto();
+
