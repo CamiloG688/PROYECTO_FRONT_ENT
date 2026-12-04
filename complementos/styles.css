@@ -198,3 +198,84 @@ body {
   outline: 3px solid rgba(136, 96, 68, 0.5);
   outline-offset: 2px;
 }
+/* ===== RESPONSIVE  ===== */
+
+.auditoria {
+  width: 100%;
+  min-width: 0;
+}
+
+.indicador,
+.panel,
+.tarjeta {
+  min-width: 0;
+}
+
+@media (max-width: 1024px) {
+  .indicadores {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .contenido,
+  .main-content {
+    padding: 20px 16px;
+  }
+
+  .tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .fila-categoria {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+
+  .fila-categoria progress {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .barra-titulo {
+    align-items: stretch;
+  }
+
+  .barra-titulo select,
+  .barra-titulo input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .titulo-pagina {
+    font-size: 23px;
+  }
+
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .indicador,
+  .panel,
+  .tarjeta {
+    padding: 14px;
+  }
+
+  .opciones button {
+    font-size: 12px;
+  }
+
+  .boton {
+    width: 100%;
+    text-align: center;
+  }
+}

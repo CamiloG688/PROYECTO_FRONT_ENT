@@ -163,7 +163,7 @@
 }
 
 #disponibles {
-  font-size: 72px;
+  font-size: clamp(32px, 8vw, 72px); /*cambio para el diseño responsivo*/
   letter-spacing: -0.03em;
 }
 
