@@ -10,20 +10,27 @@
   <body>
     <div class="layout">
       <aside class="sidebar">
-         <header class="encabezado-sidebar">
+        <header class="encabezado-sidebar">
           <h1 id="logo">Tiempo con Propósito</h1>
           <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
           <h2 id="tituloprimario">Auditoría</h2>
         </header>
 
-          <!--cambio menu-->
+        <!--cambio menu-->
         <nav id="menu-pasos" aria-label="Pasos del sistema">
-          <a href="index.html"                class="nav-btn" data-paso="1" >1 · Perfil y presupuesto</a>
-          <a href="RegistroActividades.html"  class="nav-btn" data-paso="2" >2 · Registro Actividades</a>
-          <a href="Auditoria.html"            class="nav-btn  active" aria-current="page">3 · Auditoría</a>
-          <a href="RevisionSemanal.html"      class="nav-btn" data-paso="4">4 · Revisión semanal</a>
+          <a href="index.html" class="nav-btn" data-paso="1"
+            >1 · Perfil y presupuesto</a
+          >
+          <a href="RegistroActividades.html" class="nav-btn" data-paso="2"
+            >2 · Registro Actividades</a
+          >
+          <a href="Auditoria.html" class="nav-btn active" aria-current="page"
+            >3 · Auditoría</a
+          >
+          <a href="RevisionSemanal.html" class="nav-btn" data-paso="4"
+            >4 · Revisión semanal</a
+          >
         </nav>
-
       </aside>
 
       <main class="contenido auditoria">
@@ -39,16 +46,16 @@
 
         <section class="indicadores" aria-live="polite">
           <div class="indicador">
-            <span>Tiempo registrado</span
-            ><strong id="totalRegistrado">0 min</strong>
+            <span>Tiempo registrado</span>
+            <strong id="totalRegistrado">0 min</strong>
           </div>
           <div class="indicador destacado">
-            <span>Minutos por recuperar</span
-            ><strong id="minutosRecuperados">0 min</strong>
+            <span>Minutos por recuperar</span>
+            <strong id="minutosRecuperados">0 min</strong>
           </div>
           <div class="indicador">
-            <span>Actividades evaluadas</span
-            ><strong id="evaluadas">0 / 0</strong>
+            <span>Actividades evaluadas</span>
+            <strong id="evaluadas">0 / 0</strong>
             <progress
               id="avance"
               value="0"
@@ -76,7 +83,9 @@
           <div id="listaAuditoria" class="tarjetas"></div>
           <div id="vacio" class="panel vacio" hidden>
             <p>Aún no hay actividades esta semana.</p>
-            <a href="RegistroYAgenda.html" class="boton">Registrar actividad</a>
+            <a href="RegistroActividades.html" class="boton"
+              >Registrar actividad</a
+            >
             <button type="button" id="verEjemplo" class="boton secundario">
               Ver ejemplo
             </button>
