@@ -1,4 +1,3 @@
-/* ===== REVISIÓN SEMANAL · calendario (vista Semana y Mes) ===== */
 .Calendario {
   --cal-marron: #886044;
   --cal-marron-oscuro: #6f4c35;
@@ -14,7 +13,6 @@
   color: var(--cal-tinta);
 }
 
-/* Barra superior: selector de vista + navegación */
 .cal-barra {
   display: flex;
   flex-wrap: wrap;
