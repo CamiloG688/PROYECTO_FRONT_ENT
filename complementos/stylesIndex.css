@@ -1,166 +1,208 @@
-#progreso {
-  width: 100%;
-  max-width: 300px;
-  height: 20px;
-  appearance: none;
-  -webkit-appearance: none;
-  border: none;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-#progreso::-webkit-progress-bar {
-  background-color: #f7f7fa;
-  border-radius: 10px;
-}
-
-#progreso::-webkit-progress-value {
-  background-color: #33df1c;
-  border-radius: 10px;
-  transition: width 0.3s ease;
-}
-
+/* INICIO · Perfil y presupuesto */
 .contenido {
-  padding: 20px 35px;
-  flex: 1;
-
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
+  gap: 24px;
   align-items: start;
-  
+}
+
+.encabezado-pagina {
+  grid-column: 1 / -1;
 }
 
 .seccion {
-  width: auto;
   min-width: 0;
-  text-align: left;
-  padding: 12px 14px;
-  border-radius: 8px;
-  border: 2px solid #8c8c8c;
-  background-color: #ffffff;
+  padding: 24px;
+  background-color: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+}
+
+.seccion h2 {
+  margin-bottom: 14px;
   font-size: 20px;
-  font-weight: 600;
-  height: 100%;
 }
 
-#nombre {
-  width: 100%;
-  height: 40px;
-  border-radius: 8px;
-}
-
-#ocupacion{
-  width: 100%;
-  height: 40px;
-  border-radius: 8px;
-}
-
-#sueno{
-  width: 100%;
-  height: 40px;
-  border-radius: 8px;
-}
-
-#nombre::placeholder {
-  font-size: 18px;
-}
-
-#ocupacion::placeholder {
-  font-size: 18px;
-}
-
-#sueno::placeholder {
-  font-size: 18px;
-}
-
-#listaCompromisos {
-  border: none;
-  padding: 0;
-  list-style: none;
-}
-
-#listaCompromisos li {
-  border: 2px solid #8c8c8c;
-  border-radius: 8px;
-  padding: 10px;
-  margin-bottom: 8px;
-}
-
-#seccion1_1 {
-  height: 50%;
-}
-
-#textoApoyo{
-  color: #808080;
-  margin: 10px 0px 15px;
-}
-
-#porcentaje{
-  color: #808080;
-}
-
-
+/* Formulario de perfil */
 #seccion1 {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  padding: 20px;
-  box-sizing: border-box;
-  border-radius: 20px;
-  border: 2px solid #333;
-  font-size: 15px;
-  font-weight: 400;
+  gap: 20px;
 }
 
-/* Datos personales: una columna, todo al ancho completo */
 .datos-perfil {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.campo {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.campo label,
+#seccion1 legend {
+  font-size: 14px;
+  font-weight: 700;
 }
 
 #seccion1 .campo input {
   width: 100%;
-  height: 40px;
-  box-sizing: border-box;
-  padding: 8px 12px;
-  border: 2px solid #555;
-  border-radius: 8px;
+  height: 46px;
+  padding: 0 14px;
+  font: inherit;
   font-size: 15px;
+  color: var(--tinta);
+  background: #ffffff;
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+#seccion1 .campo input:focus {
+  border-color: var(--marron);
+  box-shadow: 0 0 0 4px rgba(136, 96, 68, 0.18);
+}
 
+#seccion1 .campo input::placeholder {
+  color: #8a8077;
+}
 
 /* Compromisos fijos */
 #seccion1 fieldset {
-  border: none;
-  padding: 0;
-  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-
-#listaCompromisos {
-  list-style: none;
+  gap: 12px;
   padding: 0;
   margin: 0;
+  border: none;
+}
+
+#seccion1 legend {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+#listaCompromisos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+#listaCompromisos li {
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--arena);
+  border-left: 5px solid var(--oliva);
+  border-radius: 10px;
 }
 
 #agregar {
-  padding: 10px 16px;
+  align-self: flex-start;
+  padding: 12px 20px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--marron);
   border: none;
-  border-radius: 6px;
-  background: #1f1f1f;
-  color: #fff;
-  font-weight: 600;
+  border-radius: 12px;
   cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+#agregar:hover {
+  background: var(--marron-oscuro);
+}
+
+#agregar:focus-visible {
+  outline: 3px solid rgba(136, 96, 68, 0.5);
+  outline-offset: 2px;
+}
+
+/* Presupuesto del día */
+.desglose {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+}
+
+.desglose li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--arena);
+}
+
+.desglose span {
+  color: var(--suave);
+}
+
+#textoApoyo {
+  margin: 8px 0 4px;
+  color: var(--suave);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cifra {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--verde);
+  font-weight: 800;
+  line-height: 1;
+}
+
+#disponibles {
+  font-size: 72px;
+  letter-spacing: -0.03em;
+}
+
+.cifra small {
+  color: var(--suave);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#progreso {
+  width: 100%;
+  height: 16px;
+  appearance: none;
+  -webkit-appearance: none;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--arena);
+}
+
+#progreso::-webkit-progress-bar {
+  background-color: var(--arena);
+  border-radius: 8px;
+}
+
+#progreso::-webkit-progress-value {
+  background-color: var(--verde);
+  border-radius: 8px;
+  transition: width 0.3s ease;
+}
+
+#progreso::-moz-progress-bar {
+  background-color: var(--verde);
+  border-radius: 8px;
+}
+
+#porcentaje {
+  margin-top: 10px;
+  color: var(--suave);
+  font-size: 14px;
+  font-weight: 600;
 }

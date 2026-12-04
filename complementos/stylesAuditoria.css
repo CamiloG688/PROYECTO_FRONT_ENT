@@ -1,51 +1,12 @@
-:root {
-  --marron: #886044;
-  --marron-oscuro: #6f4c35;
-  --verde: #6c8547;
-  --ambar: #c58a2b;
-  --vino: #87454b;
-  --crema: #f6efe6;
-  --borde: #e5d8c8;
-  --tinta: #2f251e;
-  --suave: #756558;
-}
-
-.nav-btn {
-  display: block;
-  text-decoration: none;
-  border: 1px solid transparent;
-  background: #fff;
-  transition: background-color 0.15s ease;
-}
-
-.nav-btn:hover {
-  background: var(--crema);
-}
-
-.nav-btn.active {
-  background: var(--tinta);
-  color: #fff;
-}
-
 .auditoria {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  max-width: 1040px;
-  margin: 0 auto;
-  padding: 32px;
   color: var(--tinta);
 }
 
 .auditoria [hidden] {
   display: none;
-}
-
-.auditoria h1 {
-  font-size: 28px;
-  letter-spacing: -0.02em;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--borde);
 }
 
 .auditoria h2 {
@@ -59,9 +20,9 @@
 
 .aviso {
   padding: 12px 16px;
-  background: var(--crema);
-  border-left: 4px solid var(--ambar);
-  border-radius: 4px;
+  background: var(--arena);
+  border-left: 5px solid var(--oliva);
+  border-radius: 10px;
   font-size: 14px;
 }
 
@@ -74,9 +35,10 @@
 .indicador,
 .panel,
 .tarjeta {
-  background: #fff;
+  background: var(--tarjeta);
   border: 1px solid var(--borde);
-  border-radius: 8px;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
   padding: 20px;
 }
 
@@ -98,13 +60,13 @@
 }
 
 .indicador.destacado {
-  background: var(--marron);
-  border-color: var(--marron-oscuro);
-  color: #fff;
+  background: #e6eddb;
+  border-color: var(--verde);
+  box-shadow: inset 5px 0 0 var(--verde);
 }
 
-.indicador.destacado span {
-  color: var(--crema);
+.indicador.destacado strong {
+  color: #4d6230;
 }
 
 .auditoria progress {
@@ -114,11 +76,11 @@
   border: 0;
   border-radius: 4px;
   overflow: hidden;
-  background: var(--crema);
+  background: var(--arena);
 }
 
 .auditoria progress::-webkit-progress-bar {
-  background: var(--crema);
+  background: var(--arena);
 }
 
 .auditoria progress::-webkit-progress-value {
@@ -140,7 +102,7 @@
   gap: 14px;
   align-items: center;
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .fila-categoria span:first-child {
@@ -171,8 +133,8 @@
 .auditoria input {
   font: inherit;
   padding: 8px 12px;
-  border: 1px solid var(--borde);
-  border-radius: 6px;
+  border: 1.5px solid var(--borde);
+  border-radius: 10px;
   background: #fff;
   color: var(--tinta);
 }
@@ -204,7 +166,7 @@
 }
 
 .tarjeta[data-decision="reducir"] {
-  border-top-color: var(--ambar);
+  border-top-color: var(--oliva);
 }
 
 .tarjeta[data-decision="eliminar"] {
@@ -221,17 +183,17 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  background: var(--crema);
-  border-radius: 6px;
+  background: var(--arena);
+  border-radius: 10px;
 }
 
 .opciones button {
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 7px 4px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 4px;
   border: 0;
-  border-radius: 4px;
+  border-radius: 8px;
   background: transparent;
   color: var(--suave);
   cursor: pointer;
@@ -247,8 +209,8 @@
 }
 
 .opciones button[value="reducir"][aria-pressed="true"] {
-  background: var(--ambar);
-  color: var(--tinta);
+  background: var(--oliva);
+  color: #fff;
 }
 
 .opciones button[value="eliminar"][aria-pressed="true"] {
@@ -261,9 +223,9 @@
   font: inherit;
   font-weight: 600;
   text-decoration: none;
-  padding: 9px 16px;
+  padding: 10px 18px;
   border: 1px solid var(--marron);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--marron);
   color: #fff;
   cursor: pointer;
@@ -280,7 +242,7 @@
 }
 
 .boton.secundario:hover {
-  background: var(--crema);
+  background: var(--arena);
 }
 
 .estado {
