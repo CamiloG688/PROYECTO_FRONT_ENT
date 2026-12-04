@@ -17,27 +17,15 @@
           <h2>Revision Semanal</h2>
         </header>
 
-        <nav id="menu-pasos" aria-label="Pasos del sistema">
-          <a href="index.html" class="nav-btn" data-paso="1"
-            >1 · Perfil y presupuesto</a
-          >
-          <a href="Prioridades.html" class="nav-btn" data-paso="2"
-            >2 · Prioridades</a
-          >
-          <a href="RegistroYAgenda.html" class="nav-btn" data-paso="3"
-            >3 · Registro y agenda</a
-          >
-          <a href="Auditoria.html" class="nav-btn" data-paso="4"
-            >4 · Auditoría</a
-          >
-          <a
-            href="RevisionSemanal.html"
-            class="nav-btn active"
-            data-paso="5"
-            aria-current="page"
-            >5 · Revisión semanal</a
-          >
-        </nav>
+        <!--cambio menu-->
+      <nav id="menu-pasos" aria-label="Pasos del sistema">
+        <a href="index.html"                class="nav-btn" data-paso="1">1 · Perfil y presupuesto</a>
+        <a href="RegistroActividades.html"  class="nav-btn" data-paso="2">2 · Registro Actividades</a>
+        <a href="Auditoria.html"            class="nav-btn" data-paso="3">3 · Auditoría</a>
+        <a href="RevisionSemanal.html"      class="nav-btn active" aria-current="page">4 · Revisión semanal</a>
+      </nav>
+
+
       </aside>
 
       <main class="contenido">
@@ -67,100 +55,6 @@
           </div>
         </section>
 
-        <section class="Actividad" aria-labelledby="act-titulo">
-          <div class="act-contenedor">
-            <h2 class="act-titulo" id="act-titulo">Nueva actividad</h2>
-            <p class="act-nota">* Campo obligatorio</p>
-
-            <div class="act-alerta" id="act-alerta" role="alert" hidden>
-              <span class="act-alerta-icono" aria-hidden="true">!</span>
-              <div>
-                <strong>El intervalo no es válido</strong>
-                <p>La hora final debe ser posterior a la inicial.</p>
-              </div>
-            </div>
-
-            <form id="act-form">
-              <div class="act-fila">
-                <div class="act-campo">
-                  <label for="act-nombre">Nombre de la actividad *</label>
-                  <input
-                    type="text"
-                    id="act-nombre"
-                    name="nombre"
-                    placeholder="Ej. Repasar matemáticas"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div class="act-fila act-fila-3">
-                <div class="act-campo">
-                  <label for="act-fecha">Fecha *</label>
-                  <input type="date" id="act-fecha" name="fecha" required />
-                </div>
-                <div class="act-campo">
-                  <label for="act-inicio">Hora inicial *</label>
-                  <input type="time" id="act-inicio" name="inicio" required />
-                </div>
-                <div class="act-campo">
-                  <label for="act-fin">Hora final *</label>
-                  <input
-                    type="time"
-                    id="act-fin"
-                    name="fin"
-                    aria-describedby="act-ayuda-fin"
-                    required
-                  />
-                </div>
-              </div>
-              <p class="act-ayuda" id="act-ayuda-fin" hidden></p>
-
-              <div class="act-fila act-fila-2">
-                <div class="act-campo">
-                  <label for="act-categoria">Categoría *</label>
-                  <select id="act-categoria" name="categoria" required>
-                    <option value="" disabled selected>
-                      Selecciona una categoría
-                    </option>
-                    <option>Estudio</option>
-                    <option>Trabajo</option>
-                    <option>Descanso</option>
-                    <option>Deporte</option>
-                    <option>Vida social</option>
-                    <option>Cuidado personal</option>
-                    <option>Otros</option>
-                  </select>
-                </div>
-                <div class="act-campo">
-                  <label for="act-prioridad">Prioridad asociada</label>
-                  <select id="act-prioridad" name="prioridad">
-                    <option value="">Sin prioridad asociada</option>
-
-                    <option>Preparar el examen</option>
-                    <option>Cuidar mi salud</option>
-                    <option>Tiempo en familia</option>
-                  </select>
-                </div>
-              </div>
-
-              <div
-                class="act-duracion"
-                id="act-duracion"
-                data-estado="vacio"
-                aria-live="polite"
-              >
-                <strong id="act-duracion-titulo">Duración calculada: —</strong>
-                <p id="act-duracion-texto">Completa las horas para calcular.</p>
-              </div>
-
-              <button type="submit" class="act-guardar">Guardar</button>
-              <p class="act-estado" id="act-estado" role="status"></p>
-            </form>
-          </div>
-        </section>
-      </main>
-    </div>
 
     <script src="complementos/global.js"></script>
     <script src="complementos/calendario.js"></script>
