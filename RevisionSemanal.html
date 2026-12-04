@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Revisión Semanal - Tiempo con Propósito</title>
     <link rel="stylesheet" href="complementos/styles.css" />
+    <link rel="stylesheet" href="complementos/stylesCalendario.css" />
   </head>
 
   <body>
@@ -14,7 +15,7 @@
             <h1 id="logo">Tiempo con Propósito</h1>
             <p class="saludo">Hola <strong id="inputNombre">nombre</strong></p>
             <hr />
-            <h2>Revision Semanal</h2>
+            <h2>Revisión Semanal</h2>
           </header>
 
           <!--cambio menu-->
@@ -30,34 +31,36 @@
 
       <main class="contenido">
         <div class="encabezado-pagina">
-          <h1>5 · Revisión Semanal</h1>
+          <h1>4 · Revisión Semanal</h1>
         </div>
 
-        <section class="Calendario">
-          <div class="calendario-contenedor">
-            <div class="calendario-encabezado">
-              <button type="button" id="mesAnterior">&lt;</button>
-              <h2 id="tituloMes"></h2>
-              <button type="button" id="mesSiguiente">&gt;</button>
+        <section class="Calendario" aria-labelledby="tituloPeriodo">
+          <div class="cal-barra">
+            <div class="cal-vista" role="group" aria-label="Tipo de vista">
+              <button type="button" data-vista="semana" aria-pressed="true">Semana</button>
+              <button type="button" data-vista="mes" aria-pressed="false">Mes</button>
             </div>
 
-            <div class="calendario-semana">
-              <span>Lun</span>
-              <span>Mar</span>
-              <span>Mié</span>
-              <span>Jue</span>
-              <span>Vie</span>
-              <span>Sáb</span>
-              <span>Dom</span>
+            <div class="cal-nav">
+              <button type="button" id="periodoAnterior" aria-label="Periodo anterior">&lsaquo;</button>
+              <h2 id="tituloPeriodo" aria-live="polite"></h2>
+              <button type="button" id="periodoSiguiente" aria-label="Periodo siguiente">&rsaquo;</button>
+              <button type="button" id="irHoy" class="cal-hoy">Hoy</button>
             </div>
-
-            <div class="calendario-cuadricula" id="cuadricula"></div>
           </div>
+
+          <p id="resumenPeriodo" class="cal-resumen"></p>
+
+          <div id="cabeceraSemana" class="cal-semana" aria-hidden="true" hidden>
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+
+          <div id="cuadricula" class="cal-cuadricula"></div>
         </section>
+      </main>
+    </div>
 
-
-    <script src="complementos/global.js"></script>
-    <script src="complementos/calendario.js"></script>
-    <script src="complementos/actividad.js"></script>
+    <script src="complementos/global.js" defer></script>
+    <script src="complementos/calendario.js" defer></script>
   </body>
 </html>

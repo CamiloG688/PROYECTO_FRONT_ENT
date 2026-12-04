@@ -1,63 +1,269 @@
-  /* CSS DE CALENDARIO (HASTA LINEA 346) NO TOQUEN ESO GRACIAS LOS QUIERO:)*/
-  .Calendario {
-    padding: 20px;
-  }
+/* ===== REVISIÓN SEMANAL · calendario (vista Semana y Mes) ===== */
+.Calendario {
+  --cal-marron: #886044;
+  --cal-marron-oscuro: #6f4c35;
+  --cal-oliva: #878145;
+  --cal-vino: #87454b;
+  --cal-verde: #6c8547;
+  --cal-tinta: #3a2e26;
+  --cal-suave: #6b5b4e;
+  --cal-borde: #d8c9b8;
+  --cal-tarjeta: #fffef9;
 
-  .calendario-contenedor {
-    max-width: 600px;
-    margin: 0 auto;
-  }
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+  color: var(--cal-tinta);
+}
 
-  .calendario-encabezado {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-  }
+/* Barra superior: selector de vista + navegación */
+.cal-barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
 
-  .calendario-encabezado button {
-    padding: 8px 14px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background: #f2f2f2;
-    cursor: pointer;
-    font-size: 16px;
-  }
+.cal-vista {
+  display: inline-flex;
+  padding: 4px;
+  background: #f3ede4;
+  border: 1px solid var(--cal-borde);
+  border-radius: 12px;
+}
 
-  .calendario-semana,
-  .calendario-cuadricula {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-    text-align: center;
-  }
+.cal-vista button {
+  padding: 8px 18px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cal-suave);
+  background: transparent;
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+}
 
-  .calendario-semana span {
-    font-weight: bold;
-    padding: 6px 0;
-  }
+.cal-vista button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--cal-marron);
+}
 
-  .dia {
-    padding: 14px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    background: #fff;
-  }
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  .dia.vacio {
-    border: none;
-    background: transparent;
-  }
+.cal-nav h2 {
+  min-width: 190px;
+  font-size: 18px;
+  text-align: center;
+}
 
-  .dia.hoy {
-    background: #222;
-    color: #fff;
-    font-weight: bold;
-  }
+.cal-nav button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--cal-tinta);
+  background: var(--cal-tarjeta);
+  border: 1.5px solid var(--cal-borde);
+  border-radius: 10px;
+  cursor: pointer;
+}
 
-  .dia {
-    min-height: 120px;
-  }
+.cal-nav .cal-hoy {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cal-vista button:hover:not([aria-pressed="true"]),
+.cal-nav button:hover {
+  background: #f3ede4;
+}
+
+.cal-vista button:focus-visible,
+.cal-nav button:focus-visible,
+.dia-mes:focus-visible {
+  outline: 3px solid rgba(136, 96, 68, 0.55);
+  outline-offset: 2px;
+}
+
+.cal-resumen {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cal-suave);
+}
+
+/* Cabecera de días (solo vista Mes) y cuadrícula */
+.cal-semana,
+.cal-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cal-semana[hidden] {
+  display: none;
+}
+
+.cal-semana span {
+  padding: 6px 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--cal-suave);
+}
+
+.cal-cuadricula {
+  margin-top: 4px;
+}
+
+/* Casilla base */
+.dia {
+  background: var(--cal-tarjeta);
+  border: 1px solid var(--cal-borde);
+  border-radius: 12px;
+}
+
+.dia.hoy {
+  border: 2px solid var(--cal-marron);
+  box-shadow: 0 0 0 3px rgba(136, 96, 68, 0.15);
+}
+
+/* Vista semana */
+.dia-semana {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+  padding: 12px 10px;
+}
+
+.dia-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cal-borde);
+}
+
+.dia-nombre {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cal-suave);
+}
+
+.dia-numero {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.dia.hoy .dia-numero {
+  color: var(--cal-marron);
+}
+
+.dia-vacio {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--cal-suave);
+}
+
+.eventos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  list-style: none;
+}
+
+.evento {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  font-size: 13px;
+  background: #f3ede4;
+  border-left: 5px solid var(--cal-suave);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.evento-hora {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cal-suave);
+}
+
+.evento-nombre {
+  font-weight: 700;
+}
+
+.evento-detalle {
+  font-size: 12px;
+  color: var(--cal-suave);
+}
+
+.cat-academica { border-left-color: var(--cal-marron); }
+.cat-trabajo { border-left-color: var(--cal-oliva); }
+.cat-ocio { border-left-color: var(--cal-verde); }
+.cat-deporte { border-left-color: var(--cal-vino); }
+
+.dia-total {
+  margin-top: 10px;
+  padding-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  border-top: 1px solid var(--cal-borde);
+}
+
+/* Vista mes */
+.dia-mes {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 96px;
+  padding: 8px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dia-mes:hover {
+  background: #f3ede4;
+}
+
+.dia-mes .dia-numero {
+  font-size: 16px;
+}
+
+.dia-badge {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--cal-marron);
+  border-radius: 999px;
+}
+
+.dia-minutos {
+  font-size: 12px;
+  color: var(--cal-suave);
+}
+
+.dia-mes.fuera-mes {
+  opacity: 0.45;
+}
+
+/* ===== FIN CALENDARIO ===== */
 
   .Actividad {
     padding: 0 20px 40px;
@@ -285,5 +491,3 @@
       padding: 20px 16px;
     }
   }
-
-  /* HASTA AQUÍ VA CALENDARIO*/
